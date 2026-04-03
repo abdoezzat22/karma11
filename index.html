@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karma Abdelhady Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2d0022;
+    color: #fde8f3;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .floating-emojis {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .emoji-particle {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 6px #e91e8c88);
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.6); opacity: 0; }
+    10%  { opacity: 0.7; }
+    50%  { transform: translateY(50vh) translateX(30px) rotate(180deg) scale(1); opacity: 0.5; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(-20px) rotate(360deg) scale(0.5); opacity: 0; }
+  }
+
+  .bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulseGlow 4s ease-in-out infinite alternate;
+  }
+
+  .glow1 { width: 600px; height: 600px; background: radial-gradient(circle, #e91e8ccc 0%, #c2185b66 40%, transparent 70%); top: -150px; left: -150px; }
+  .glow2 { width: 500px; height: 500px; background: radial-gradient(circle, #ff69b4bb 0%, #e91e8c55 40%, transparent 70%); bottom: -100px; right: -100px; animation-delay: 2s; }
+  .glow3 { width: 400px; height: 400px; background: radial-gradient(circle, #ff85c0aa 0%, transparent 70%); top: 35%; left: 35%; animation-delay: 1s; }
+
+  @keyframes pulseGlow {
+    0%   { opacity: 0.5; transform: scale(1); }
+    100% { opacity: 0.9; transform: scale(1.1); }
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 40px #e91e8c, 0 0 80px #e91e8c88, 0 2px 4px #000;
+    letter-spacing: 0.04em;
+    animation: fadeSlideDown 1.2s cubic-bezier(.22,.68,0,1.2) both;
+    line-height: 1.1;
+  }
+
+  .hero-title-small {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #f090c0;
+    margin-top: 0.5rem;
+    animation: fadeSlideDown 1.4s cubic-bezier(.22,.68,0,1.2) both;
+    letter-spacing: 0.08em;
+  }
+
+  .divider-line {
+    width: 180px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #e91e8c, #ff69b4, #e91e8c, transparent);
+    margin: 1.5rem auto;
+    animation: expandLine 1.5s ease both 0.4s;
+  }
+
+  @keyframes expandLine {
+    from { width: 0; opacity: 0; }
+    to   { width: 180px; opacity: 1; }
+  }
+
+  .hero-bio {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: #fde8f3;
+    max-width: 560px;
+    line-height: 1.9;
+    animation: fadeIn 1.8s ease both 0.6s;
+    font-weight: 300;
+  }
+
+  .hero-bio span {
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 0 10px #ff85c0;
+  }
+
+  .scroll-hint {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: #f090c0aa;
+    animation: bounce 2s ease-in-out infinite 2s, fadeIn 2s ease both 1.5s;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  .section {
+    padding: 4rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #e91e8c;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px #e91e8c66;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: #fff;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-weight: 700;
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
+  }
+
+  /* ---- BASE CARD ---- */
+  .social-card {
+    border-radius: 20px;
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    color: #fff;
+  }
+  .social-card:hover { transform: translateY(-5px) scale(1.03); }
+
+  /* ---- INSTAGRAM ---- */
+  .card-instagram {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    box-shadow: 0 4px 20px #fd1d1d55;
+  }
+  .card-instagram:hover { box-shadow: 0 10px 35px #fd1d1d88; }
+
+  /* ---- TIKTOK ---- */
+  .card-tiktok {
+    background: #010101;
+    border: 1px solid #333;
+    box-shadow: 0 4px 20px #00f2ea33;
+  }
+  .card-tiktok:hover { box-shadow: 0 10px 35px #fe2c5566; }
+  .card-tiktok .tiktok-logo {
+    position: relative;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  /* TikTok cyan+red shadow effect */
+  .card-tiktok .tiktok-logo::before {
+    content: '♪';
+    position: absolute;
+    left: -2px; top: 2px;
+    color: #00f2ea;
+    font-size: 2rem;
+    z-index: 0;
+  }
+  .card-tiktok .tiktok-logo::after {
+    content: '♪';
+    position: absolute;
+    left: 2px; top: -2px;
+    color: #fe2c55;
+    font-size: 2rem;
+    z-index: 0;
+  }
+  .card-tiktok .tiktok-logo span {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+  }
+
+  /* ---- WHATSAPP ---- */
+  .card-whatsapp {
+    background: linear-gradient(135deg, #075e54 0%, #25d366 100%);
+    box-shadow: 0 4px 20px #25d36644;
+  }
+  .card-whatsapp:hover { box-shadow: 0 10px 35px #25d36677; }
+
+  /* ---- ICONS ---- */
+  .app-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0;
+  }
+  .card-instagram .app-icon-wrap { background: rgba(255,255,255,0.18); }
+  .card-tiktok    .app-icon-wrap { background: rgba(255,255,255,0.08); }
+  .card-whatsapp  .app-icon-wrap { background: rgba(255,255,255,0.18); }
+
+  .app-icon-wrap svg { width: 30px; height: 30px; }
+
+  .social-info { flex: 1; }
+  .social-platform { font-size: 0.72rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.18em; }
+  .social-handle { font-size: 1rem; font-weight: 700; color: #fff; margin-top: 3px; letter-spacing: 0.01em; }
+
+  .footer {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    border-top: 1px solid #e91e8c55;
+    margin-top: 2rem;
+    background: linear-gradient(180deg, transparent, #1a0014);
+  }
+
+  .footer-credit {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: #ffc0dc;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-credit span {
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 0 10px #ff85c0;
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+<div class="bg-glow glow3"></div>
+
+<div class="floating-emojis" id="emojis"></div>
+
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-name">Eng / Karma Abdelhady</div>
+    <div class="hero-title-small">🌸 Portfolio 🌸</div>
+    <div class="divider-line"></div>
+    <p class="hero-bio">
+      I am <span>Karma Abdulhadi</span>, a student at <span>Al-Jalala University</span>,
+      Faculty of Engineering — Department of <span>Mechatronics</span>.<br>
+      Resident of <span>Suez</span> · <span>20 years old</span> 💗
+    </p>
+    <div class="scroll-hint">↓ &nbsp; scroll down &nbsp; ↓</div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">تواصل معي</div>
+    <div class="section-title">Social & Contact 🎀</div>
+
+    <div class="social-grid">
+
+      <!-- INSTAGRAM -->
+      <div class="social-card card-instagram" onclick="window.open('https://www.instagram.com/karma_abd_elhady12','_blank')">
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+          </svg>
+        </div>
+        <div class="social-info">
+          <div class="social-platform">Instagram</div>
+          <div class="social-handle">karma_abd_elhady12</div>
+        </div>
+      </div>
+
+      <!-- TIKTOK -->
+      <div class="social-card card-tiktok" onclick="window.open('https://www.tiktok.com/@karma_abd_elhady','_blank')">
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z" fill="white"/>
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z" fill="#00f2ea" opacity="0.5" transform="translate(-2,2)"/>
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z" fill="#fe2c55" opacity="0.5" transform="translate(2,-2)"/>
+          </svg>
+        </div>
+        <div class="social-info">
+          <div class="social-platform">TikTok</div>
+          <div class="social-handle">karma_abd_elhady</div>
+        </div>
+      </div>
+
+      <!-- WHATSAPP -->
+      <div class="social-card card-whatsapp" onclick="window.open('https://wa.me/201037052940','_blank')">
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" fill="white"/>
+          </svg>
+        </div>
+        <div class="social-info">
+          <div class="social-platform">WhatsApp</div>
+          <div class="social-handle">+20 103 705 2940</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-credit">
+      🔮 مصمم ومطور هذا الموقع &nbsp;/&nbsp; <span>Eng / Abdo Ezzatt</span> 🔮
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  const emojis = ['🌸','🫧','🔮','🎀','💗','✨','🌷','💫','🩷','🫶'];
+  const container = document.getElementById('emojis');
+
+  function createParticle() {
+    const el = document.createElement('div');
+    el.className = 'emoji-particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (16 + Math.random() * 18) + 'px';
+    const dur = 8 + Math.random() * 10;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random() * dur) + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 5) * 1000);
+  }
+
+  for (let i = 0; i < 30; i++) createParticle();
+  setInterval(createParticle, 600);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationDelay = '0.1s';
+        e.target.classList.add('fade-in-up');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.social-card, .section-label, .section-title').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
